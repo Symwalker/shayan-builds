@@ -9,10 +9,11 @@ import { IconVolume, IconVolumeOff } from "@tabler/icons-react"
  * Integrates an automatic unmuting handler on user interaction.
  * @param {object} props
  * @param {string} props.src - Video source path.
+ * @param {string} [props.poster] - Optional poster image source path.
  * @param {Function} [props.onVideoEnded] - Callback when video finishes playing.
  * @param {string} [props.className] - Additional classes.
  */
-export function HeroVideo({ src, onVideoEnded, className }) {
+export function HeroVideo({ src, poster, onVideoEnded, className }) {
   const [isLoaded, setIsLoaded] = useState(false)
   const [isMuted, setIsMuted] = useState(true) // Start muted to guarantee autoplay
   const [showSoundTip, setShowSoundTip] = useState(false)
@@ -107,17 +108,21 @@ export function HeroVideo({ src, onVideoEnded, className }) {
     <div className={cn("absolute inset-0 h-full w-full overflow-hidden z-10 bg-[#09090F] flex items-center justify-center", className)}>
       <motion.video
         ref={videoRef}
-        src={src}
         autoPlay
         muted
         playsInline
+        preload="auto"
+        poster={poster || "/images/head-shot/head-shot.png"}
         onCanPlay={() => setIsLoaded(true)}
         onEnded={handleEnded}
         initial={{ opacity: 0 }}
         animate={isLoaded ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="h-full w-full object-cover md:object-contain object-center scale-[1.02]" // object-cover on mobile zooms the headshot, md:object-contain on desktop preserves aspect ratio
-      />
+      >
+        <source src={src.replace(".mp4", ".webm")} type="video/webm" />
+        <source src={src} type="video/mp4" />
+      </motion.video>
       
       {/* Dark overlay to blend video into the page background */}
       <div className="absolute inset-0 bg-[#09090F]/50 md:bg-[#09090F]/30 pointer-events-none" />

@@ -287,7 +287,7 @@ export function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-20 items-start relative">
           
           {/* ── LEFT COLUMN: STICKY PROFILE PANEL ── */}
-          <div className="col-span-12 lg:col-span-4 lg:sticky lg:top-32 self-start flex flex-col items-center lg:items-start gap-4 sm:gap-6 text-center lg:text-left z-10">
+          <div className="col-span-12 lg:col-span-4 lg:sticky lg:top-32 self-start h-fit flex flex-col items-center lg:items-start gap-4 sm:gap-6 text-center lg:text-left z-10">
             
             {/* Circle Avatar */}
             <div className="w-44 h-44 rounded-full overflow-hidden border-2 border-white/10 shadow-[0_10px_35px_rgba(0,0,0,0.6)] relative group">
